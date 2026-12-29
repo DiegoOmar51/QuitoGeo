@@ -40,4 +40,6 @@ class AdaptadorDeepparse:
     def parsear_lote(self, registros: list[dict]) -> list[list[tuple[str, str]]]:
         entradas = [" ".join(r["tokens"]) for r in registros]
         parseadas = self.parser(entradas, batch_size=self.lote)
+        if not isinstance(parseadas, list):  # con una sola entrada, deepparse no devuelve lista
+            parseadas = [parseadas]
         return [[(tok, tag) for tok, tag in p.address_parsed_components] for p in parseadas]
