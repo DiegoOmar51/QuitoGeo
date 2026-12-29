@@ -41,12 +41,27 @@ Detalle: [línea base](docs/QuitoGeo_Linea_Base_Resultados.md) y [reentrenamient
 
 ## Pruébalo
 
-Necesitas Docker con Docker Compose y Python 3.10 o superior. La primera ejecución descarga varios GB (imagen y vectores de `fasttext`).
+QuitoGeo está en fase de pruebas controladas. Solo necesitas Git y Docker con Docker Compose. La primera ejecución descarga varios GB (imagen y vectores de `fasttext`).
 
-1. Clona el repositorio y crea tu `.env`:
+1. Clona el repositorio, crea tu `.env` y la carpeta del modelo:
+
+   ```bash
+   git clone https://github.com/DiegoOmar51/QuitoGeo.git
+   cd QuitoGeo
+   ```
+
+   Linux y macOS:
 
    ```bash
    cp .env.example .env
+   mkdir -p data/modelos/fasttext
+   ```
+
+   Windows (CMD o PowerShell):
+
+   ```bat
+   copy .env.example .env
+   mkdir data\modelos\fasttext
    ```
 
 2. Descarga `retrained_fasttext_address_parser.ckpt` desde [Releases](../../releases) y colócalo en `data/modelos/fasttext/`.
@@ -55,6 +70,22 @@ Necesitas Docker con Docker Compose y Python 3.10 o superior. La primera ejecuci
 
    ```bash
    docker compose run --rm --no-deps baseline python -m ml.probar "Av. Amazonas N34-56 y Naciones Unidas, frente al parque La Carolina"
+   ```
+
+   Salida:
+
+   ```text
+   av.                       CallePrincipal
+   amazonas                  CallePrincipal
+   n34-56                    CodigoNomenclatura
+   y                         O
+   naciones                  CalleSecundaria
+   unidas                    Sector
+   frente                    RefRelacion
+   al                        RefRelacion
+   parque                    RefPOI
+   la                        Sector
+   carolina                  Sector
    ```
 
 Si una dirección sale mal, abre un issue con el texto. **No incluyas nombres, teléfonos ni direcciones de personas.**
