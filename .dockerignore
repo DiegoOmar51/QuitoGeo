@@ -1,0 +1,6 @@
+.git
+data
+api
+web
+**/__pycache__
+.env

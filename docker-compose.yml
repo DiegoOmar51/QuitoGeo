@@ -1,0 +1,61 @@
+x-ml: &ml
+  build:
+    context: .
+    dockerfile: ml/Dockerfile
+    args:
+      PYTHON_IMAGE: ${PYTHON_IMAGE}
+      TORCH_INDEX_URL: ${TORCH_INDEX_URL}
+  image: quitogeo-ml
+  env_file: .env
+  environment:
+    LIBPOSTAL_URL: http://libpostal:${LIBPOSTAL_INTERNAL_PORT}
+    DEEPPARSE_CACHE_DIR: ${DEEPPARSE_CACHE_CONTAINER}
+  working_dir: /app
+  volumes:
+    - .:/app
+    - deepparse_cache:${DEEPPARSE_CACHE_CONTAINER}
+
+services:
+  libpostal:
+    image: ${LIBPOSTAL_IMAGE}
+    ports:
+      - "${LIBPOSTAL_PORT}:${LIBPOSTAL_INTERNAL_PORT}"
+    restart: unless-stopped
+
+  baseline:
+    <<: *ml
+    depends_on:
+      - libpostal
+    command: sh -c "python -u -m ml.baseline.esperar && python -u -m ml.baseline.ejecutar"
+    restart: "no"
+
+  notebook:
+    <<: *ml
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT}:${JUPYTER_PORT}"
+    command: jupyter lab --ip=0.0.0.0 --port=${JUPYTER_PORT} --no-browser --allow-root --ServerApp.token= --ServerApp.password=
+    restart: unless-stopped
+
+  entrenar:
+    <<: *ml
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE}
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL_GPU}
+    image: quitogeo-ml-gpu
+    profiles: ["entrenamiento"]
+    shm_size: ${ENTRENAMIENTO_SHM}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: python -u -m ml.entrenamiento.entrenar
+    restart: "no"
+
+volumes:
+  deepparse_cache:

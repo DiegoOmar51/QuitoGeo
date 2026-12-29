@@ -1,0 +1,16 @@
+{
+  "_nota": "Reglas de normalización/alineación y forma de la API de libpostal. Ajustables sin tocar el código.",
+  "normalizacion": {
+    "minusculas": true,
+    "plegar_acentos": true,
+    "quitar_caracteres": ",.;:!?¡¿\"'()"
+  },
+  "libpostal": {
+    "ruta": "/parser",
+    "campo_consulta": "query",
+    "clave_etiqueta": "label",
+    "clave_valor": "value"
+  },
+  "prefijo_archivo_prediccion": "pred",
+  "separador_archivo_prediccion": "__"
+}

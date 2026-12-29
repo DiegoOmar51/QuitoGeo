@@ -1,0 +1,5 @@
+deepparse
+requests
+pandas
+python-dotenv
+jupyterlab

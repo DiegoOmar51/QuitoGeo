@@ -1,0 +1,61 @@
+{
+  "_nota": "Mapeo a grupos gruesos. Etiquetas de QuitoGeo sin equivalente en las herramientas genéricas van a SIN_EQUIVALENTE y se reportan aparte. Etiquetas de la herramienta sin grupo propio caen en grupo_otro.",
+  "grupos": ["Calle", "Numero", "Unidad", "Localidad"],
+  "grupo_sin_etiqueta": "O",
+  "grupo_sin_equivalente": "SIN_EQUIVALENTE",
+  "grupo_otro": "Otro",
+  "quitogeo": {
+    "CallePrincipal": "Calle",
+    "Via": "Calle",
+    "CodigoNomenclatura": "Numero",
+    "NumeroAntiguo": "Numero",
+    "Bloque": "Unidad",
+    "Piso": "Unidad",
+    "Casa": "Unidad",
+    "Unidad": "Unidad",
+    "Sector": "Localidad",
+    "Parroquia": "Localidad",
+    "Ciudad": "Localidad",
+    "CalleSecundaria": "SIN_EQUIVALENTE",
+    "CalleTerciaria": "SIN_EQUIVALENTE",
+    "Conjunto": "SIN_EQUIVALENTE",
+    "Edificio": "SIN_EQUIVALENTE",
+    "Manzana": "SIN_EQUIVALENTE",
+    "Lote": "SIN_EQUIVALENTE",
+    "Kilometro": "SIN_EQUIVALENTE",
+    "RefRelacion": "SIN_EQUIVALENTE",
+    "RefPOI": "SIN_EQUIVALENTE",
+    "NotaAcceso": "SIN_EQUIVALENTE",
+    "Telefono": "SIN_EQUIVALENTE",
+    "UrlMapa": "SIN_EQUIVALENTE",
+    "PlusCode": "SIN_EQUIVALENTE",
+    "O": "O"
+  },
+  "herramientas": {
+    "qg": "quitogeo",
+    "deepparse": {
+      "StreetName": "Calle",
+      "StreetNumber": "Numero",
+      "Unit": "Unidad",
+      "Municipality": "Localidad",
+      "Province": "Localidad",
+      "PostalCode": "Otro",
+      "Orientation": "Otro",
+      "GeneralDelivery": "Otro"
+    },
+    "libpostal": {
+      "road": "Calle",
+      "house_number": "Numero",
+      "unit": "Unidad",
+      "level": "Unidad",
+      "staircase": "Unidad",
+      "entrance": "Unidad",
+      "suburb": "Localidad",
+      "city_district": "Localidad",
+      "city": "Localidad",
+      "state_district": "Localidad",
+      "state": "Localidad",
+      "island": "Localidad"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- .NET ---
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# --- Node / Angular ---
+node_modules/
+web/dist/
+web/.angular/
+
+# --- Entorno y secretos ---
+.env
+
+# --- Datos generados (solo se versionan las muestras) ---
+data/*
+!data/muestras.md
+!data/.gitkeep
+
+# --- Editor / SO ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Notas locales ---
+CLAUDE.md
+
+# --- Plan de negocio (privado) ---
+docs/Investigacion_*.md

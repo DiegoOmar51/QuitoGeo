@@ -1,0 +1,29 @@
+{
+  "_nota": "Reentrenamiento de deepparse con las etiquetas de QuitoGeo. 'parametros_retrain' se pasan tal cual a AddressParser.retrain(); si un nombre no existe en tu versión de deepparse, el script lo avisa.",
+  "modelos": ["bpemb", "fasttext"],
+  "prefijo_herramienta": "qg",
+  "patron_checkpoint": "retrained_*.ckpt",
+  "etiqueta_fin_secuencia": "EOS",
+  "archivos": {"train": "train_deepparse.csv", "val": "val_deepparse.csv"},
+  "columnas": {"direccion": "Address", "etiquetas": "Tags"},
+  "optimizador": "Adam",
+  "preprocesadores": ["coma_cleaning", "lower_cleaning", "trailing_whitespace_cleaning", "double_whitespaces_cleaning"],
+  "parametros_retrain": {
+    "bpemb": {
+      "epochs": 40,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "num_workers": 8,
+      "seed": 42,
+      "disable_tensorboard": true
+    },
+    "fasttext": {
+      "epochs": 40,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "num_workers": 0,
+      "seed": 42,
+      "disable_tensorboard": true
+    }
+  }
+}
