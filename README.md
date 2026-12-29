@@ -109,6 +109,6 @@ Si una dirección sale mal, abre un issue con el texto. **No incluyas nombres, t
 synth/       generador de direcciones sintéticas
 ml/          evaluación, entrenamiento y prueba del parser
 notebooks/   línea base y reentrenamiento
-docs/        investigación y resultados
+docs/        generador, muestras y resultados
 data/        datos y modelos (no se versionan)
 ```
